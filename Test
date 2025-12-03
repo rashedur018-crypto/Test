@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double x, a[3], y[3];
+    int m;
+
+    printf("Enter wavelength (nm): ");
+    scanf("%lf", &x);
+
+    if (x < 380 || x > 750) {
+        printf("Out of the range. Please enter a valid number.\n");
+        return 0;
+    }
+
+    printf("Enter order m: ");
+    scanf("%d", &m);
+
+    for (int i = 0; i < 3; i++) {
+        printf("Enter slit width a%d (in micrometers): ", i + 1);
+        scanf("%lf", &a[i]);
+    }
+     x = x * 1e-9;
+    for (int i = 0; i < 3; i++) {
+        a[i] = a[i] * 1e-6;
+    }
+    for (int i = 0; i < 3; i++) {
+        double value = (m * x) / a[i];
+        if (value > 1)
+            y[i] = 90;
+        else
+            y[i] = asin(value) * (180 / M_PI);
+    }
+    int z = 0;
+    for (int i = 1; i < 3; i++) {
+        if (y[i] > y[z])
+            z = i;
+    }
+
+    printf("\nTheta values:\n");
+    for (int i = 0; i < 3; i++) {
+        printf("Slit %d: %.2f degrees\n", i + 1, y[i]);
+    }
+
+    printf("\nSlit %d bent the light the most.\n", z + 1);
+
+    return 0;
+}
